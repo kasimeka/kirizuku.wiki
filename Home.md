@@ -10,6 +10,21 @@ In order to ensure that Shizuku properly runs on boot, please follow the steps b
 3. Disable battery optimizations for Shizuku (set Shizuku to Unrestricted battery usage in settings).
 4. Grant Shizuku the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot). If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer. Then run this command: `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
 
+# Using Automation Apps to Start/Stop Shizuku
+If your automation app (Tasker, MacroDroid, Automate, etc.) supports sending ADB Wi-Fi commands and Shizuku has started once since the last reboot, you can stop/restart Shizuku automatically without a Wi-Fi connection. Simply have your automation app send the following shell commands over ADB Wi-Fi:
+
+## Start Shizuku
+
+`$(dirname $(pm path --user 0 moe.shizuku.privileged.api 2>&1 </dev/null | sed "s|.*:||"))/lib/*/libshizuku.so`
+
+(Or copy the command from the "Start by connecting to a computer" section of Shizuku)
+
+## Stop Shizuku
+
+pid = `pidof shizuku_server` (set the output of this command to a variable)
+
+`kill pid` (replace pid with the variable from the previous command)
+
 # Troubleshooting
 Below is a list of common problems and potential solutions. If your problem isn't listed or the solutions do not work for you, please submit a GitHub issue or email shizukuforkdev@fire.fundersclub.com
 
