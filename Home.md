@@ -23,7 +23,7 @@ If your automation app (Tasker, MacroDroid, Automate, etc.) supports sending ADB
 
 pid = `pidof shizuku_server` (set the output of this command to a variable)
 
-`kill pid` (replace pid with the variable from the previous command)
+`kill pid` (replace pid with the variable you used in the previous step)
 
 # Troubleshooting
 Below is a list of common problems and potential solutions. If your problem isn't listed or the solutions do not work for you, please submit a GitHub issue or email shizukuforkdev@fire.fundersclub.com
