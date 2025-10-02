@@ -1,5 +1,5 @@
 # Welcome
-This version of Shizuku includes a more robust "start on boot" procedure which waits for a Wi-Fi connection before starting the Shizuku service on boot. Additionally, it can enable ADB over TCP (i.e., the `adb tcpip 5555` command), which allows Shizuku to be restarted without a Wi-Fi connection. It also enables automation apps such as Tasker, MacroDroid, and Automate to start Shizuku.
+This version of Shizuku includes a more robust "start on boot" procedure which waits for a Wi-Fi connection before starting the Shizuku service. Additionally, it can enable ADB over TCP (i.e., the `adb tcpip 5555` command), which allows Shizuku to be restarted without a Wi-Fi connection. It also enables automation apps such as Tasker, MacroDroid, and Automate to start Shizuku.
 
 # Setup Guide
 In order to ensure that Shizuku properly runs on boot, please follow the steps below:
@@ -38,4 +38,4 @@ Shizuku can only start on boot if you are on Android 11+. It will also only star
 Please follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 ## An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
-Go to the "Authorized applications" menu in Shizuku and toggle the app off/on. Additionally, you can try going to Settings > Apps > [Your App] > Permissions > Additional Permissions and revoke/re-grant the Shizuku permission from there.
+Go to the "Authorized applications" menu in Shizuku and toggle the app off/on. Additionally, you can try going to Settings > Apps > [Your App] > Permissions > Additional Permissions and revoke/re-grant the Shizuku permission from there. If that doesn't work, this bug may also exist in the original Shizuku. Re-install the original Shizuku and see if the behavior persists before submitting an issue.
