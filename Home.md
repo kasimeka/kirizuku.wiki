@@ -49,7 +49,6 @@ NOTE: Shizuku can only start on boot if you are on Android 11+. It will also onl
 
 ### Shizuku keeps stopping randomly
 
-* If Shizuku stops whenever you plug your phone into a USB port/Android Auto, try running the following ADB command: `adb shell svc usb setFunction mtp,adb`
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 ### An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
