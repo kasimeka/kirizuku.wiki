@@ -49,6 +49,7 @@ NOTE: Shizuku can only start on boot if you are on Android 11+. It will also onl
 
 ### Shizuku keeps stopping randomly
 
+* If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu.
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 ### An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
