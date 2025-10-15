@@ -1,6 +1,10 @@
 # Welcome
 
-This version of Shizuku includes a more robust "start on boot" procedure which waits for a Wi-Fi connection before starting the Shizuku service.Additionally, it can enable ADB over TCP (i.e., the `adb tcpip 5555` command). **If Shizuku has started once since the last reboot**, this allows Shizuku to implement a watchdog that can restart the service without a Wi-Fi connection, and automation apps (e.g., Tasker, MacroDroid, Automate) can toggle Shizuku on-demand.
+This version of Shizuku includes some extra features over the original version, such as:
+* A more robust "start on boot" procedure which waits for a Wi-Fi connection before starting the Shizuku service
+* Support for enabling ADB over TCP on boot (i.e., the `adb tcpip` command) - after it successfully connects once with Wi-Fi, you can stop/restart Shizuku without a Wi-Fi connection!
+* A watchdog service that automatically restarts Shizuku if it stops unexpectedly
+* Start/stop intents for automation apps (e.g., Tasker, MacroDroid, Automate) to toggle Shizuku on-demand
 
 # Setup Guide
 
