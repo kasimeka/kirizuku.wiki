@@ -10,7 +10,10 @@ This version of Shizuku includes some extra features over the original version, 
 
 In order to ensure that Shizuku properly runs on boot, please follow the steps below:
 
-0. If you are coming from the original Shizuku, uninstall it. (You cannot update the original version with this fork. However, you can update to any future versions that are released.) Also, un-pair the original Shizuku from Wireless Debugging. NOTE: If you experience issues after following the remaining steps, you may need to press "Revoke USB debugging authorizations" in Developer Options to forcefully remove the original Shizuku from the list of authorized devices.
+0. If you are coming from the original Shizuku, uninstall it. (You cannot update the original version with this fork. However, you can update to any future versions that are released.) Also, un-pair the original Shizuku from Wireless Debugging.
+
+> [!TIP]
+> If you experience issues after following the remaining steps, you may need to press "Revoke USB debugging authorizations" in Developer Options to forcefully remove the original Shizuku from the list of authorized devices.
 
 1. Install the Shizuku fork.
 
@@ -42,7 +45,8 @@ Class: `moe.shizuku.manager.receiver.ManualStopReceiver`
 
 Target: `Broadcast Receiver`
 
-NOTE: If you are using watchdog, DO NOT use a command to turn off USB debugging or kill the server with `kill pid`. The watchdog will restart the service, as it will think that it crashed.
+> [!IMPORTANT]
+> If you are using watchdog, DO NOT use a command to turn off USB debugging or kill the server with `kill pid`. The watchdog will restart the service, as it will think that it crashed.
 
 # Troubleshooting
 
@@ -52,18 +56,31 @@ Below is a list of common problems and potential solutions. If your problem isn'
 
 * If you are trying to update the original Shizuku to this fork, you **must** uninstall the original version first. The apps are signed with different developer keys.
 
-NOTE: Once you have installed this fork, you can perform any future updates without uninstalling.
+> [!TIP]
+> Once you have installed this fork, you can perform any future updates without uninstalling.
 
 ### Shizuku isn't starting on boot for me
 
-* Disable battery optimization for Shizuku
-* Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot). If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer. Then run this command: `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
+> [!NOTE]
+> If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer so you can run the commands in this section.
 
-NOTE: Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
+* Disable battery optimization for Shizuku
+* Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot).
+  * `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
+* Grant the following permissions to ensure Shizuku can run in the background:
+  * `adb shell cmd appops set moe.shizuku.privileged.api RUN_IN_BACKGROUND allow`
+  * `adb shell cmd appops set moe.shizuku.privileged.api RUN_ANY_IN_BACKGROUND allow`
+* Make sure Shizuku hasn't been suspended or disabled by Android:
+  * `adb shell pm enable moe.shizuku.privileged.api`
+  * `adb shell pm unsuspend moe.shizuku.privileged.api`
+
+> [!NOTE]
+> Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
 
 ### Shizuku keeps stopping randomly
 
 * If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu.
+* If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only"
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 ### An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
@@ -71,4 +88,5 @@ NOTE: Shizuku can only start on boot if you are on Android 11+. It will also onl
 * Go to the "Authorized applications" menu in Shizuku and toggle the app off/on.
 * Go to Settings > Apps > [Your App] > Permissions > Additional Permissions and revoke/re-grant the Shizuku permission from there
 
-NOTE: If either solution doesn't work, this bug may also exist in the original Shizuku. Re-install the original Shizuku and see if the behavior persists before submitting an issue.
+> [!NOTE]
+> If either solution doesn't work, this bug may also exist in the original Shizuku. Re-install the original Shizuku and see if the behavior persists before submitting an issue.
