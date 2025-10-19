@@ -23,7 +23,7 @@ In order to ensure that Shizuku properly runs on boot, please follow the steps b
 
 # Using Automation Apps to Start/Stop Shizuku
 
-If your automation app (e.g. Tasker, MacroDroid, Automate) supports sending Intents and **Shizuku has started once since the last reboot**, you can stop/restart Shizuku automatically without a Wi-Fi connection. Simply have your automation app send the following Intents:
+If your automation app (e.g. Tasker, MacroDroid, Automate) supports sending Intents, you can stop/restart Shizuku automatically. Simply have your automation app send the following Intents:
 
 ## Start Shizuku
 
