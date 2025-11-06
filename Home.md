@@ -79,10 +79,12 @@ Below is a list of common problems and potential solutions. If your problem isn'
 > Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
 
 ## Shizuku keeps stopping randomly
-
 * If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected)
 * If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only"
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
+
+> [!NOTE]
+> If you connect to Android Auto with a physical cable, Shizuku will stop. Unfortunately, there is no known fix for this behavior.
 
 ## An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
 
