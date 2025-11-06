@@ -8,7 +8,7 @@ This version of Shizuku includes some extra features over the original version, 
 
 # Setup Guide
 
-In order to ensure that Shizuku properly runs on boot, please follow the steps below:
+In order to ensure that all features of the Shizuku fork work properly, please follow the steps below:
 
 0. If you are coming from the original Shizuku, uninstall it. (You cannot update the original version with this fork. However, you can update to any future versions that are released.) Also, un-pair the original Shizuku from Wireless Debugging.
 
@@ -19,7 +19,7 @@ In order to ensure that Shizuku properly runs on boot, please follow the steps b
 
 2. Follow the steps to pair and start Shizuku via Wireless Debugging from [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging).
 
-3. In Shizuku's settings menu, enable the start on boot option. Disable battery optimization if prompted.
+3. In Shizuku's settings menu, enable the start on boot and/or watchdog options if desired. Disable battery optimization if prompted.
 
 # Using Automation Apps to Start/Stop Shizuku
 
