@@ -1,10 +1,12 @@
 # Welcome
 
 This version of Shizuku includes some extra features over the original version, such as:
-* A more robust "start on boot" procedure which waits for a Wi-Fi connection before starting the Shizuku service
-* Support for enabling ADB over TCP on boot (i.e., the `adb tcpip` command) - after it successfully connects once with Wi-Fi, you can stop/restart Shizuku without a Wi-Fi connection
-* A watchdog service that automatically restarts Shizuku if it stops unexpectedly
-* Start/stop intents for automation apps (e.g., Tasker, MacroDroid, Automate) to toggle Shizuku on-demand
+* A **more robust "start on boot"** feature - waits for a Wi-Fi connection before starting the Shizuku service
+* **TCP mode** (i.e., the `adb tcpip` command) - once Shizuku successfully starts with Wi-Fi after a reboot, you can stop/restart Shizuku without a Wi-Fi connection!
+* **Watchdog service** - automatically restarts Shizuku if it stops unexpectedly, and can alert you of crashes/potential fixes
+* **Start/stop intents** - toggle Shizuku on-demand using automation apps (e.g., Tasker, MacroDroid, Automate)
+* Full support for **Android/Google TVs and VR headsets**
+* And more!
 
 # Setup Guide
 
@@ -67,23 +69,20 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 * Disable battery optimizations for Shizuku
 * Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot)
   * `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
-* Grant the following permissions to ensure Shizuku can run in the background:
+* Try grant the following permissions to ensure Shizuku can run in the background:
   * `adb shell cmd appops set moe.shizuku.privileged.api RUN_IN_BACKGROUND allow`
   * `adb shell cmd appops set moe.shizuku.privileged.api RUN_ANY_IN_BACKGROUND allow`
-* Make sure Shizuku hasn't been suspended or disabled by Android:
-  * `adb shell pm enable moe.shizuku.privileged.api`
-  * `adb shell pm unsuspend moe.shizuku.privileged.api`
 
 > [!NOTE]
 > Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
 
 ## Shizuku keeps stopping randomly
-* If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected)
-* If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only"
+* If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected).
+* If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only."
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 > [!NOTE]
-> If you connect to Android Auto with a physical cable, Shizuku will stop. Unfortunately, there is no known fix for this behavior.
+> If you use Android Auto and connect with a physical cable, Shizuku will crash. Similarly, switching USB modes will also cause Shizuku to crash. There is no known fix for this behavior. Consider using the watchdog to keep Shizuku alive in these cases.
 
 ## An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
 
