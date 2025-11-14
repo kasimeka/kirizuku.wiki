@@ -78,7 +78,7 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 
 ## Shizuku keeps stopping randomly
 * If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected).
-* If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only."
+* If you are using a non-Samsung device, go to Settings > Developer Options > Default USB configuration and set to "Charging only" or "No data transfer"
 * Follow the tips listed in [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging-start-by-connecting-to-a-computer-shizuku-randomly-stops).
 
 > [!NOTE]
