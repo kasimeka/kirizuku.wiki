@@ -66,6 +66,7 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 > [!NOTE]
 > If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer so you can run the commands in this section.
 
+* Ensure "Start on boot" is enabled in settings. If it was already enabled, try disabling and re-enabling it
 * Disable battery optimizations for Shizuku
 * Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot)
   * `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
