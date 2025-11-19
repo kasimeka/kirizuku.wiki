@@ -85,7 +85,9 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 > [!NOTE]
 > If you use Android Auto and connect with a physical cable, Shizuku will crash. Similarly, switching USB modes will also cause Shizuku to crash. There is no known fix for this behavior. Consider using the watchdog to keep Shizuku alive in these cases.
 
-## An app that uses Shizuku is sending an error "Can't bind Shizuku User Service"
+## One of my apps is not working with Shizuku
 
 * Go to the "Authorized applications" menu in Shizuku and toggle the app off/on.
-* Go to Settings > Apps > [Your App] > Permissions > Additional Permissions and revoke/re-grant the Shizuku permission from there
+
+> [!NOTE]
+> Before reporting a bug about Shizuku not working with a specific application, please make sure that the bug is due to Shizuku itself, and not a faulty implementation of Shizuku in the other app. I cannot control how other apps implement Shizuku's API.
