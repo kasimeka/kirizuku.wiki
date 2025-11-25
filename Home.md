@@ -76,7 +76,7 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 
 ## Shizuku can't be started manually
 
-* Ensure Shizuku is whitelisted in any firewall, ad-block, VPN, or similar apps that can restrict network access
+* Ensure Shizuku is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access
 * Try toggling Wireless Debugging off/on if you are stuck on the searching dialog
 * Ensure Shizuku is paired with wireless debugging. If it's already paired, try un-pairing and re-pairing it. If that still doesn't work, try tapping "Revoke USB debugging authorizations" in Developer Options and re-pair.
 
