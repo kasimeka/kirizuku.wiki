@@ -14,9 +14,6 @@ In order to ensure that all features of the Shizuku fork work properly, please f
 
 0. If you are coming from the original Shizuku, uninstall it. (You cannot update the original version with this fork. However, you can update to any future versions that are released.) Also, un-pair the original Shizuku from Wireless Debugging.
 
-> [!TIP]
-> If you experience issues after following the remaining steps, you may need to press "Revoke USB debugging authorizations" in Developer Options to forcefully remove the original Shizuku from the list of authorized devices.
-
 1. Install the Shizuku fork.
 
 2. Follow the steps to pair and start Shizuku via Wireless Debugging from [this guide](https://shizuku.rikka.app/guide/setup/#start-via-wireless-debugging).
@@ -76,6 +73,12 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 
 > [!NOTE]
 > Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
+
+## Shizuku can't be started manually
+
+* Ensure Shizuku is whitelisted in any firewall, ad-block, VPN, or similar apps that can restrict network access
+* Try toggling Wireless Debugging off/on if you are stuck on the searching dialog
+* Ensure Shizuku is paired with wireless debugging. If it's already paired, try un-pairing and re-pairing it. If that still doesn't work, try tapping "Revoke USB debugging authorizations" in Developer Options and re-pair.
 
 ## Shizuku keeps stopping randomly
 * If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected).
