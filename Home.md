@@ -65,6 +65,7 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 
 * Ensure "Start on boot" is enabled in settings. If it was already enabled, try disabling and re-enabling it
 * Disable battery optimizations for Shizuku
+    * ZTE Devices: Additionally, go to Settings > Battery > Optimize by Scenes > Sleep Mode and toggle ON and OFF again. Due to an OS bug, it shows as disabled by default but is actually enabled and will prevent Shizuku from starting on boot at night
 * Ensure Shizuku is whitelisted in all firewall, ad-block, VPN, or similar apps that can restrict network access
 * Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle Wireless Debugging on boot)
   * `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
