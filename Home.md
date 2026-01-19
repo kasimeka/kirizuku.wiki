@@ -50,7 +50,7 @@ Target: `Broadcast Receiver`
 
 # Troubleshooting
 
-Below is a list of common problems and potential solutions. Before proceeding, please ensure you are using the latest version of the app. If your problem isn't listed or the solutions do not work for you, please submit a GitHub issue or email shizukuforkdev@fire.fundersclub.com
+Below is a list of common problems and potential solutions. Before proceeding, please ensure you are using the latest version of the app. If your problem isn't listed or the solutions do not work for you, please submit a GitHub issue or email thedjchidev@gmail.com
 
 ## I can't install the Shizuku fork on my device
 
