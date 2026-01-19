@@ -99,4 +99,6 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 > Before reporting a bug about Shizuku not working with a specific application, please make sure that the bug is due to Shizuku itself, and not a faulty implementation of Shizuku in the other app. I cannot control how other apps implement Shizuku's API.
 
 ## I keep seeing a Toast message that says "This service is only supported on TV devices"
-* If you are using Tasker, go to Tasker Settings > Monitor > Keep Accessibility Running and make sure Shizuku is unchecked
+* Some apps (e.g., Tasker, MacroDroid) have an option to "keep accessibility services running." Shizuku must be excluded from these lists.
+  * Tasker: go to `Preferences > Monitor > Keep Accessibility Running` and make sure Shizuku is unchecked
+  * MacroDroid: go to `Settings > Keep Accessibility Services Running` and make sure Shizuku is unchecked
