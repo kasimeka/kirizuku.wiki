@@ -61,7 +61,7 @@ This option automatically restarts Shizuku if it stops unexpectedly. It can also
 > [!TIP]
 The crash notification can be disabled from the app's notification categories.
 
-## Integration with Automation Apps
+## Integration with automation apps
 
 Automation apps (e.g. Tasker, MacroDroid, Automate) can start/stop Shizuku on-demand using intents. The parameters for the start/stop intents are listed in the app.
 
