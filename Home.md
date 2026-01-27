@@ -66,7 +66,7 @@ The crash notification can be disabled from the app's notification categories.
 Automation apps (e.g. Tasker, MacroDroid, Automate) can start/stop Shizuku on-demand using intents. The parameters for the start/stop intents are listed in the app.
 
 > [!IMPORTANT]
-> If you are using the Watchdog feature, you MUST stop Shizuku with an intent. DO NOT use the `kill pid` command or disable USB debugging to stop Shizuku. Otherwise, The watchdog think that Shizuku crashed and restart the service.
+> If you are using the Watchdog feature, you MUST stop Shizuku with an intent. DO NOT use the `kill pid` command or disable USB debugging to stop Shizuku. Otherwise, the watchdog will think that Shizuku crashed and restart the service.
 
 > [!NOTE]
 Please check the documentation for your automation app to learn how to send intents.
