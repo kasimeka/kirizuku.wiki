@@ -14,9 +14,6 @@ Shizuku will guide you to start a privileged service with either ADB (for non-ro
 
 These apps can then use the Shizuku API to easily communicate with the privileged service and call system APIs. The privileged service will call the requested system APIs and return the results back to the app.
 
-> [!CAUTION]
-On non-rooted devices, USB debugging must stay enabled to keep the privileged service alive. This setting makes your device more vulnerable to attacks. If your device is connected to an unfamiliar USB port or your device is stolen, someone could install malware or access your private data. You should always disable USB debugging when you are not using Shizuku to reduce the risk of attacks.
-
 ### Why would I need Shizuku?
 If an app on your device supports Shizuku, and a feature you would like to use requires Shizuku, then you will need to install this app.
 
@@ -30,6 +27,9 @@ Simply follow the steps to start Shizuku from [this guide](https://shizuku.rikka
 
 > [!NOTE]
 If you are starting Shizuku via Wireless Debugging, you only need to perform the pairing once.
+
+> [!CAUTION]
+On non-rooted devices, USB debugging must stay enabled to keep the privileged service alive. This setting makes your device more vulnerable to attacks. If your device is connected to an unfamiliar USB port or your device is stolen, someone could install malware or access your private data. You should always disable USB debugging when you are not using Shizuku to reduce the risk of attacks.
 
 ### Granting the Shizuku permission to other apps
 Once the service is running, you can manage which apps can use Shizuku from the Authorized Applications screen. Apps can also show you a permission pop-up asking for the Shizuku permission.
