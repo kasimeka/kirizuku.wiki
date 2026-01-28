@@ -1,7 +1,3 @@
-# Shizuku Fork User Guide
-
-This guide will discuss what Shizuku does, how to use its features, and some troubleshooting steps for common problems.
-
 # About Shizuku
 
 ### What is Shizuku?
