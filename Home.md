@@ -1,4 +1,4 @@
-# About Shizuku
+# About
 
 ### What is Shizuku?
 Shizuku is an Android app that makes it easier for other apps to provide users with powerful features that require ADB/root privileges.
@@ -12,6 +12,12 @@ These apps can then use the Shizuku API to easily communicate with the privilege
 
 ### Why would I need Shizuku?
 If an app on your device supports Shizuku, and a feature you would like to use requires Shizuku, then you will need to install this app.
+
+### Why should I install this fork over the original version?
+* **More reliable** - Watchdog, TCP mode, and the improved start on boot ensure near 100% uptime. The privileged service in the original app often stops without warning, which is frustrating for users who need Shizuku running all the time.
+* **More flexible** - This fork allows automation apps to start/stop Shizuku on-demand, and TCP mode lets you restart Shizuku without Wi-Fi (it only requires Wi-Fi for the first start after a reboot).
+* **Compatible with more devices** - This fork works on devices with MediaTek chips running Android 15+, as well as Android/Google TVs and VR headsets.
+* **Constantly updated** - Updates are released consistently, new features are always being added, and community feedback is valued! In contrast, the original app hasn't seen significant development since 2023.
 
 # Setup
 
