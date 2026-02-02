@@ -68,10 +68,26 @@ The crash notification can be disabled from the app's notification categories.
 Automation apps (e.g. Tasker, MacroDroid, Automate) can start/stop Shizuku on-demand using intents. The parameters for the start/stop intents are listed in the app.
 
 > [!IMPORTANT]
-> If you are using the Watchdog feature, you MUST stop Shizuku with an intent. DO NOT use the `kill pid` command or disable USB debugging to stop Shizuku. Otherwise, the watchdog will think that Shizuku crashed and restart the service.
+If you are using the Watchdog feature, you MUST stop Shizuku with an intent. DO NOT use the `kill pid` command or disable USB debugging to stop Shizuku. Otherwise, the watchdog will think that Shizuku crashed and restart the service.
 
 > [!NOTE]
 Please check the documentation for your automation app to learn how to send intents.
+
+## [BETA] Stealth mode
+
+Shizuku can hide itself from other apps by changing its package name. When enabled for the first time, it will ask you to choose a folder where the clone APK will be saved. Shizuku will then uninstall itself, and you can install the clone.
+
+The feature also provides a way to temporarily unhide Shizuku by installing a "stub application" with the original package name, so that it appears like Shizuku is installed. This is useful for some Shizuku-enabled apps that check if Shizuku is installed by package name before performing certain actions. When you're done, you can re-hide Shizuku, which uninstalls the stub application.
+
+If you'd like to permanently unhide Shizuku, you'll need to uninstall the clone and re-install the normal version of the fork from GitHub.
+
+> [!IMPORTANT]
+You'll need to re-configure Shizuku when enabling stealth mode for the first time. If you control Shizuku with an automation app, make sure to update the intents.
+<br><br>
+Also, you MUST update Shizuku through the in-app update feature. This applies even if you have Shizuku temporarily unhidden. Updating manually or with apps like Obtanium WILL NOT WORK because the clone signature is different from the original signature.
+
+> [!NOTE]
+Some apps may still be able to detect Shizuku even when hidden. Unfortunately, nothing can be done about this. However, this feature should work on most apps.
 
 # Troubleshooting
 
@@ -82,12 +98,12 @@ Below is a list of common problems and potential solutions. Before proceeding, p
 * If you currently have the original Shizuku installed, you **must** uninstall it before installing this fork. The apps are signed with different developer keys.
 
 > [!TIP]
-> Once you have installed this fork, you can perform any future updates without uninstalling.
+Once you have installed this fork, you can perform any future updates without uninstalling.
 
 ## Shizuku isn't starting on boot for me
 
 > [!NOTE]
-> If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer so you can run the commands in this section.
+If needed, follow [this guide](https://shizuku.rikka.app/guide/setup/#start-by-connecting-to-a-computer) to set up ADB on your computer so you can run the commands in this section.
 
 * Ensure "Start on boot" is enabled in settings. If it was already enabled, try disabling and re-enabling it
 * Disable battery optimizations for Shizuku
