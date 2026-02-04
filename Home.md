@@ -31,7 +31,9 @@ Simply follow the steps to start Shizuku from [this guide](https://shizuku.rikka
 If you are starting Shizuku via Wireless Debugging, you only need to perform the pairing once.
 
 > [!CAUTION]
-On non-rooted devices, USB debugging must stay enabled to keep the privileged service alive. This setting makes your device more vulnerable to attacks. If your device is connected to an unfamiliar USB port or your device is stolen, someone could install malware or access your private data. There is an option in Shizuku to auto-disable USB debugging when stopping the privileged service. If you do not need USB debugging for any other reason, you should enable this option to reduce the risk of attacks. 
+On non-rooted devices, USB debugging must stay enabled to keep the privileged service alive. This setting makes your device more vulnerable to attacks. If your device is connected to an unfamiliar USB port or your device is stolen, someone could install malware or access your private data.
+<br><br>
+There is an option in Shizuku to auto-disable USB debugging when stopping the privileged service. If you do not need USB debugging for any other reason, you should enable this option to reduce the risk of attacks. 
 
 ### Granting the Shizuku permission to other apps
 Once the service is running, you can manage which apps can use Shizuku from the Authorized Applications screen. Apps can also show you a permission pop-up asking for the Shizuku permission.
