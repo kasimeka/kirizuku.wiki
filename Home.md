@@ -3,12 +3,10 @@
 ### What is Shizuku?
 Shizuku is an Android app that makes it easier for other apps to provide users with powerful features that require ADB/root privileges.
 
-### How does Shizuku work?
-Shizuku works as a "bridge" between other apps and system APIs that require ADB/root privileges.
+### How does Shizuku work on a technical level?
+Shizuku will guide you to start a privileged service with either ADB (for non-rooted devices) or root. Once this service is running, it will send its "binder" (i.e., an interface for other apps to communicate with the privileged service) to apps which have requested the Shizuku permission.
 
-Shizuku will guide you to start a privileged service with either ADB (for non-rooted devices) or root. Once this service is running, it will send its "binder" (i.e., an interface for other apps to communicate with the privileged service) to all of the apps which have been granted the Shizuku permission.
-
-These apps can then use the Shizuku API to easily communicate with the privileged service and call system APIs. The privileged service will call the requested system APIs and return the results back to the app.
+Apps which have been granted the Shizuku permission can use the binder to call system APIs through the privileged service. The privileged service will return the results back to the app.
 
 ### Why would I need Shizuku?
 If an app on your device supports Shizuku, and a feature you would like to use requires Shizuku, then you will need to install this app.
@@ -16,8 +14,12 @@ If an app on your device supports Shizuku, and a feature you would like to use r
 ### Why should I install this fork over the original version?
 * **More reliable** - Watchdog, TCP mode, and the improved start on boot ensure near 100% uptime. The privileged service in the original app often stops without warning, which is frustrating for users who need Shizuku running all the time.
 * **More flexible** - This fork allows automation apps to start/stop Shizuku on-demand, and TCP mode lets you restart Shizuku without Wi-Fi (it only requires Wi-Fi for the first start after a reboot).
+* **More secure** - Shizuku can auto-disable USB debugging when stopped, reducing the risk of attacks when you aren't using Shizuku.
+* **Stealth mode*** - Shizuku can hide itself from certain apps (e.g., banking apps) that don't work when Shizuku is installed.
 * **Compatible with more devices** - This fork works on devices with MediaTek chips running Android 15+, as well as Android/Google TVs and VR headsets.
 * **Constantly updated** - Updates are released consistently, new features are always being added, and community feedback is valued! In contrast, the original app hasn't seen significant development since 2023.
+
+**Currently in beta*
 
 # Setup
 
