@@ -1,54 +1,9 @@
 # Welcome!
 This Wiki contains the following sections:
-* [About](#about) - What is Shizuku, how it works, why it's needed
-* [Setup](#setup) - How to start the Shizuku service, how to grant the Shizuku permission to apps
-* [Features](#features) - Descriptions, notes, tips, and warnings for each feature in the app
-* [Troubleshooting](#troubleshooting) - List of common issues and potential solutions
-
-# About
-
-### What is Shizuku?
-Shizuku is an Android app that makes it easier for other apps to provide users with powerful features that require ADB/root privileges.
-
-### How does Shizuku work on a technical level?
-Shizuku will guide you to start a privileged service with either ADB (for non-rooted devices) or root. Once this service is running, it will send its "binder" (i.e., an interface for other apps to communicate with the privileged service) to apps which have requested the Shizuku permission.
-
-Apps which have been granted the Shizuku permission can use the binder to call system APIs through the privileged service. The privileged service will return the results back to the app.
-
-### Why would I need Shizuku?
-If an app on your device supports Shizuku, and a feature you would like to use requires Shizuku, then you will need to install this app.
-
-### Why should I install this fork over the original version?
-* **More reliable** - Watchdog, TCP mode, and the improved start on boot ensure near 100% uptime. The privileged service in the original app often stops without warning, which is frustrating for users who need Shizuku running all the time.
-* **More flexible** - This fork allows automation apps to start/stop Shizuku on-demand, and TCP mode lets you restart Shizuku without Wi-Fi (it only requires Wi-Fi for the first start after a reboot).
-* **More secure** - Shizuku can auto-disable USB debugging when stopped, reducing the risk of attacks when you aren't using Shizuku.
-* **Stealth mode*** - Shizuku can hide itself from certain apps (e.g., banking apps) that don't work when Shizuku is installed.
-* **Compatible with more devices** - This fork works on devices with MediaTek chips running Android 15+, as well as Android/Google TVs and VR headsets.
-* **Constantly updated** - Updates are released consistently, new features are always being added, and community feedback is valued! In contrast, the original app hasn't seen significant development since 2023.
-
-**Currently in beta*
-
-# Setup
-
-> [!IMPORTANT]
-You must uninstall the original Shizuku before installing the fork. If you are starting Shizuku via Wireless Debugging, you should also un-pair the original Shizuku from Wireless Debugging.
-
-### Starting Shizuku
-Simply follow the steps to start Shizuku from [this guide](https://shizuku.rikka.app/guide/setup/#start-shizuku). On non-rooted devices, either a Wi-Fi connection (Android 11+ only) or a computer is required to start the service.
-
-> [!NOTE]
-If you are starting Shizuku via Wireless Debugging, you only need to perform the pairing once.
-
-> [!CAUTION]
-On non-rooted devices, USB debugging must stay enabled to keep the privileged service alive. This setting makes your device more vulnerable to attacks. If your device is connected to an unfamiliar USB port or your device is stolen, someone could install malware or access your private data.
-<br><br>
-There is an option in Shizuku to auto-disable USB debugging when stopping the privileged service. If you do not need USB debugging for any other reason, you should enable this option to reduce the risk of attacks. 
-
-### Granting the Shizuku permission to other apps
-Once the service is running, you can manage which apps can use Shizuku from the Authorized Applications screen. Apps can also show you a permission pop-up asking for the Shizuku permission.
-
-> [!WARNING]
-Like any normal permission, you should only grant the Shizuku permission to apps that you trust. Shizuku is a powerful tool, and malicious apps could use the Shizuku permission to harm your device or access your data.
+* [About](/about) - What is Shizuku, how it works, why it's needed
+* [Setup](/setup) - How to start the Shizuku service, how to grant the Shizuku permission to apps
+* [Features](/features) - Descriptions, notes, tips, and warnings for each feature in the app
+* [Troubleshooting](/troubleshooting) - List of common issues and potential solutions
 
 # Features
 
