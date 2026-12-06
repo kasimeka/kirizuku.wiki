@@ -1,67 +1,56 @@
-Below is a list of common problems and potential solutions. Before proceeding, please ensure you are using the latest version of the app. If your problem isn't listed or the solutions do not work for you, review the existing GitHub issues to see if your issue was already reported. Otherwise, please submit a GitHub issue or email thedjchidev@gmail.com.
+Before reporting a bug, make sure you are on the latest release from [GitHub Releases](https://github.com/kasimeka/kirizuku/releases/latest). If your issue isn't covered below, check or open an issue on [kasimeka/kirizuku/issues](https://github.com/kasimeka/kirizuku/issues) and include the Diagnostics block from the home screen.
 
-## I can't install the Shizuku fork on my device
-* If you currently have the original Shizuku installed, you **must** uninstall it before installing this fork. The apps are signed with different developer keys.
+## I can't install kirizuku on my device
 
-> [!TIP]
-Once you have installed this fork, you can perform any future updates without uninstalling.
+- If official Shizuku, thedjchi's fork, or Shizuku-Next is installed, you **must** uninstall it first—kirizuku is signed with a different key. Export your settings first if you want to import them into kirizuku.
 
 ## I can't enter the pairing code
-* On MIUI (Xiaomi & POCO) devices, switch the notification style (found under `Notifications > Notification Shade`) to "Android"
-* Try enabling the "Legacy pairing" option in Shizuku's settings
 
-## I can't start Shizuku manually
-* Ensure Shizuku is whitelisted in all firewall, ad-block, and VPN apps. They can restrict network access, which prevents Shizuku from starting.
-* Try toggling Wireless Debugging off/on if you are stuck on the searching dialog.
-* Ensure Shizuku is paired with wireless debugging. If it's already paired, try un-pairing and re-pairing it. If that still doesn't work, try tapping "Revoke USB debugging authorizations" in Developer Options and re-pair.
+- On MIUI / HyperOS (Xiaomi & POCO), switch the notification style (`Settings > Notifications > Notification shade`) to **Android**.
+- Try enabling **Legacy pairing** in kirizuku's Settings.
+
+## I can't start kirizuku manually
+
+- Whitelist kirizuku in any firewall, ad-blocker, or VPN app (local loopback traffic to `127.0.0.1` must be allowed).
+- Toggle **Wireless debugging** off and back on if discovery hangs.
+- Un-pair and re-pair kirizuku under **Developer options > Wireless debugging**, or tap **Revoke USB debugging authorizations** and pair again.
 
 ## Shizuku isn't starting on boot
 
-> [!NOTE]
-If needed, follow these [instructions](../setup#pc) to enable USB debugging and set up ADB on your computer so you can run the commands in this section.
-
-* Ensure "Start on boot" is enabled in settings. If it was already enabled, try disabling and re-enabling it.
-    * On some devices, there may be an additional per-app "Auto-start" setting which you must also enable.
-* Disable battery optimizations for Shizuku.
-    * ZTE Devices: Additionally, go to `Settings > Battery > Optimize by Scenes > Sleep Mode` and toggle ON and OFF again. Due to an OS bug, it shows as disabled by default but is actually enabled and will prevent Shizuku from starting on boot at night.
-* Ensure Shizuku is whitelisted in all firewall, ad-block, and VPN apps. They can restrict network access, which prevents Shizuku from starting.
-* Try re-granting the WRITE_SECURE_SETTINGS permission (required to toggle USB and Wireless Debugging on boot):
-  * `adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS`
-* Try grant the following permissions to ensure Shizuku can run in the background:
-  * `adb shell cmd appops set moe.shizuku.privileged.api RUN_IN_BACKGROUND allow`
-  * `adb shell cmd appops set moe.shizuku.privileged.api RUN_ANY_IN_BACKGROUND allow`
-
-> [!NOTE]
-> Shizuku can only start on boot if you are on Android 11+. It will also only start once you are connected to a Wi-Fi network, as this is required for the startup process.
+- Ensure **Start on boot** is enabled in Settings (try toggling it off and back on).
+  - On Xiaomi/OPPO/vivo/OnePlus devices, also enable the ROM's per-app **Autostart** permission for kirizuku.
+- Disable battery optimizations for kirizuku.
+- Whitelist kirizuku in firewall, ad-blocker, and VPN apps.
+- Re-grant `WRITE_SECURE_SETTINGS` if needed (used to toggle debugging settings on boot):
+  ```sh
+  adb shell pm grant moe.shizuku.privileged.api android.permission.WRITE_SECURE_SETTINGS
+  ```
+- Allow background execution if the ROM restricts it:
+  ```sh
+  adb shell cmd appops set moe.shizuku.privileged.api RUN_IN_BACKGROUND allow
+  adb shell cmd appops set moe.shizuku.privileged.api RUN_ANY_IN_BACKGROUND allow
+  ```
 
 ## The status card says "The permission of ADB is limited"
-* On MIUI (Xiaomi & POCO) devices, enable "USB debugging (Security options)" in Developer Options. **Note that this is a separate option from "USB debugging."**
-* On ColorOS (OPPO & OnePlus) devices, disable "Permission monitoring" in Developer Options.
-* On Flyme (Meizu) devices, disable "Flyme payment protection" in Developer Options.
+
+- **MIUI / HyperOS (Xiaomi & POCO):** enable **USB debugging (Security settings)** in Developer options (separate from regular USB debugging).
+- **ColorOS (OPPO & OnePlus):** disable **Permission monitoring** in Developer options.
+- **Flyme (Meizu):** disable **Flyme payment protection** in Developer options.
 
 ## Shizuku keeps stopping randomly
-* If you are using a Samsung device, try dialing `*#0808#` in the phone app and selecting MTP + ADB from the menu, then hit OK (even if it was already selected).
-* If you are using a non-Samsung device, go to `Settings > Developer Options > Default USB configuration` and set to "Charging only" or "No data transfer."
-* Enable the "Disable adb authorization timeout" option in Developer Options.
-* Do not disable USB debugging or Developer Options while Shizuku is running.
-* Disable battery optimizations for Shizuku.
-* On EMUI (Huawei)
- devices, enable "Allow ADB debugging options in 'Charge only' mode" in Developer Options.
 
-* On MIUI (Xiaomi & POCO)
- devices, disable the scan feature in MIUI's "Security" app, since it will disable Developer Options.
-* On Sony devices, do not click on the dialog that shows after connecting a USB cable, as it switches the USB mode.
+- **Samsung:** dial `*#0808#` and select **MTP + ADB**, then tap **OK**.
+- **Other devices:** set `Developer options > Default USB configuration` to **Charging only** / **No data transfer**.
+- Enable **Disable adb authorization timeout** in Developer options.
+- Disable battery optimizations for kirizuku.
+- **EMUI (Huawei):** enable **Allow ADB debugging in 'Charge only' mode** in Developer options.
+- **MIUI / HyperOS:** disable automatic security scans that turn off Developer options.
+- **Sony:** dismiss/avoid the USB mode dialog when plugging in a cable.
 
 > [!NOTE]
-> If you use Android Auto and connect with a physical cable, Shizuku will crash. Similarly, switching USB modes will also cause Shizuku to crash. There is no known fix for this behavior. Consider using the watchdog to keep Shizuku alive in these cases.
+> Connecting a wired Android Auto session or switching USB modes restarts `adbd` and will stop the server. Enable **Watchdog** so kirizuku restarts automatically afterward.
 
-## One of my apps is not working with Shizuku
-* Go to "Authorized apps" in Shizuku and toggle the app off/on.
+## An app isn't working with kirizuku
 
-> [!NOTE]
-> Before reporting a bug about Shizuku not working with a specific application, please make sure that the bug is due to Shizuku itself, and not a faulty implementation of Shizuku in the other app. I cannot control how other apps implement Shizuku's API.
-
-## I keep seeing a Toast message that says "This service is only supported on TV devices"
-* Some apps (e.g., Tasker, MacroDroid) have an option to "keep accessibility services running." Shizuku must be excluded from these lists.
-  * Tasker: go to `Preferences > Monitor > Keep Accessibility Running` and make sure Shizuku is unchecked
-  * MacroDroid: go to `Settings > Keep Accessibility Services Running` and make sure Shizuku is unchecked
+- Open the **Apps** tab in kirizuku and toggle the app off and back on.
+- Check whether the issue is in the client app itself before filing a kirizuku bug report.

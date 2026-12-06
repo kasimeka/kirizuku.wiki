@@ -1,14 +1,7 @@
-# Welcome!
-This Wiki contains the following sections:
+# kirizuku Wiki
 
-### [About](./about)
-What is Shizuku, how it works, why it's needed
-
-### [Setup](./setup)
-How to start the Shizuku service, how to grant the Shizuku permission to apps
-
-### [Features](./features)
-Descriptions, notes, tips, and warnings for each feature in the app
-
-### [Troubleshooting](./troubleshooting)
-List of common issues and potential solutions
+- **[About](./About)** — what kirizuku is, how it works, and how it differs from official Shizuku and Shizuku-Next
+- **[Setup](./Setup)** — installing kirizuku, pairing, starting (Loopback, Wireless debugging, USB/PC), and granting app permissions
+- **[Features](./Features)** — Loopback, Hiding, Watchdog, `kish`, Start on boot, TCP mode, Intents, Stealth mode, and Settings Backup
+- **[Labs & Tools](./Labs)** — App Ops, Firewall, Autostart, Force Dark, Sound Lock, Rotation, Accessibility Keep-Alive, ADB Modules, Shell, Files, Installer, Wi-Fi Passwords, Display, Power, Activities, and Device Info
+- **[Troubleshooting](./Troubleshooting)** — common issues and fixes

@@ -1,47 +1,70 @@
-## Start on boot
-This option will automatically start Shizuku after a reboot. Additionally, the Watchdog service will start if the option is enabled. This option works on all devices (including non-rooted). On unrooted Android 11+ devices, Shizuku will wait for a Wi-Fi connection before proceeding (this is required to enable wireless debugging and start Shizuku).
+## Loopback
 
-> [!NOTE]
-It may take a few minutes before the startup process begins, even if a Wi-Fi connection is established immediately after a reboot.
+**Loopback** is kirizuku's start method for running over ADB without Wi-Fi or USB debugging. Unlike upstream's "Without Wi-Fi" method—which turns USB debugging on for every start—Loopback leaves USB debugging off the whole time.
 
-## TCP mode
-This option switches your device to the TCP/IP debugging mode when starting Shizuku. This is the equivalent of the `adb tcpip` command.
+- Requests wireless debugging so Android brings up `adbd` before checking for Wi-Fi, then connects locally.
+- Dropping Wi-Fi later does not kill the server.
+- If the server needs to restart offline, kirizuku finds `adbd` on its classic TCP port (default `54321`) and reconnects.
+- If wireless debugging is stuck on while `adbd` is down, kirizuku cycles the toggle to recover.
+- When Wi-Fi is connected, Loopback starts the same way as regular wireless debugging.
 
-> [!TIP]
-With this option enabled, Shizuku only requires Wi-Fi on the first start after a reboot. Any later restarts can be done without Wi-Fi! This is useful when certain apps (e.g., some banking apps) require you to disable USB debugging or developer options before being able to use the app, as you can immediately restart Shizuku afterwards without Wi-Fi.
+## Hiding
 
-> [!WARNING]
-TCP mode is more insecure than the normal Wireless Debugging mode that is used to start Shizuku. Anyone can send a prompt to your device asking you to "Allow USB debugging" for the device that's trying to connect. Shizuku will only prompt you to "Allow USB debugging" when you start Shizuku in TCP mode. NEVER accept the prompt if you aren't sure where it came from.
+**Hiding** turns off Developer options, USB debugging, wireless debugging, and other configured signals right as a listed app launches (e.g. banking or payment apps).
+
+- Uses a hybrid synchronous `IActivityController` hook plus an event-driven watch service (`HidingWatchService`)—no idle polling.
+- Keeps signals hidden across overlays such as biometric prompts.
+- Only restores settings kirizuku actually recorded turning off (`putBack`)—never re-enabling switches that were already off.
+- Supports filtering system apps and an optional **Restart on open** toggle when an app needs to re-read hidden settings cleanly.
+
+## Live debugging switches & safety warnings
+
+The home screen's Developer options, USB debugging, and Wireless debugging switches mirror live system settings. Turning off any switch that would stop a running server or close an open ADB TCP port shows a confirmation dialog first explaining what will stop; confirming applies the change.
 
 ## Watchdog
 
-This option automatically restarts Shizuku if it stops unexpectedly. It can also send a notification when it crashes and suggest [potential fixes](../troubleshooting#shizuku-keeps-stopping-randomly).
+Automatically restarts `shizuku_server` if it stops unexpectedly and notifies you with [troubleshooting steps](./Troubleshooting#shizuku-keeps-stopping-randomly).
 
-> [!TIP]
-The crash notification can be disabled from the app's notification categories.
+- **Server-side (`ServerWatchdog`):** uses one-shot `IBinder.linkToDeath` callbacks on system services and a 60-second on-demand main-looper hang probe instead of continuous 5-second polling.
+- **Manager-side (`WatchdogService` & `WatchdogAlarmReceiver`):** uses Doze-respecting non-wakeup `ELAPSED_REALTIME` alarms and cancels its recovery loop completely while the server is running.
+
+## `kish`
+
+`kish` replaces `rish` for running privileged ADB shell commands from any terminal app (such as Termux):
+
+- `kish CMD` runs a single command like `sudo` and returns its real exit code (including across pipes).
+- `kish` with no arguments opens an interactive shell.
+- Ships a small `kish.dex` loader that locates kirizuku automatically.
+
+## Start on boot & ADB without Developer options
+
+- **Start on boot:** automatically starts kirizuku after a reboot (and starts Watchdog if enabled).
+- **ADB without Developer options:** hides the Developer options setting while keeping only the active ADB transport running, without unexpectedly re-enabling switches that were off.
+
+## TCP mode
+
+Switches `adbd` to TCP/IP mode (`adb tcpip`) so restarts work without Wi-Fi until the next reboot. If **Loopback** works on your device, you likely do not need TCP mode.
+
+- Turning TCP mode off only prompts for confirmation if wireless debugging or Shizuku is active; confirming sends `usb:` to close the port.
+
+> [!WARNING]
+> An open ADB TCP port allows local or network ADB clients to send an authorization prompt. Never accept an unfamiliar "Allow USB debugging" prompt.
 
 ## Intents
 
-Automation apps (e.g. Tasker, MacroDroid, Automate) can start/stop Shizuku on-demand using intents. The parameters for the start/stop intents are listed in the app.
+Automation apps (Tasker, MacroDroid, Automate) can start or stop kirizuku on demand using the intents listed in Settings.
 
 > [!IMPORTANT]
-If you are using the Watchdog feature, you MUST stop Shizuku with an intent. DO NOT use the `kill pid` command or disable USB debugging to stop Shizuku. Otherwise, the watchdog will think that Shizuku crashed and restart the service.
+> When Watchdog is enabled, stop kirizuku via the stop button or stop intent rather than killing the PID, so Watchdog knows the stop was intentional.
 
-> [!NOTE]
-Please check the documentation for your automation app to learn how to send intents.
+## Stealth mode
 
-## [BETA] Stealth mode
-
-Shizuku can hide itself from other apps by changing its package name. When enabled for the first time, it will ask you to choose a folder where the clone APK will be saved. Shizuku will then uninstall itself, and you can install the clone.
-
-The feature also provides a way to temporarily unhide Shizuku by installing a "stub application" with the original package name, so that it appears like Shizuku is installed. This is useful for some Shizuku-enabled apps that check if Shizuku is installed by package name before performing certain actions. When you're done, you can re-hide Shizuku, which uninstalls the stub application.
-
-If you'd like to permanently unhide Shizuku, you'll need to uninstall the clone and re-install the normal version of the fork from GitHub.
+Exports a clone APK with a different package name to hide kirizuku from apps that scan for `moe.shizuku.privileged.api`. Includes a temporary stub app option for Shizuku clients that check the original package name.
 
 > [!IMPORTANT]
-You'll need to re-configure Shizuku when enabling stealth mode for the first time. If you control Shizuku with an automation app, make sure to update the intents.
-<br><br>
-Also, you MUST update Shizuku through the in-app update feature. This applies even if you have Shizuku temporarily unhidden. Updating manually or with apps like Obtanium WILL NOT WORK because the clone signature is different from the original signature.
+> When using a Stealth clone, update through the in-app updater (Settings > Check for updates) so the clone keeps its signing key.
 
-> [!NOTE]
-Some apps may still be able to detect Shizuku even when hidden. Unfortunately, nothing can be done about this. However, this feature should work on most apps.
+## Settings backup & updates
+
+- **Backup & restore:** exports preferences, hiding/accessibility lists, bookmarks, and autostart rules to `kirizuku-settings-*.json`. Also imports legacy `shizuku-next-settings-*.json` backups.
+- **Updates:** Settings > **Check for updates** toggles automatic update checks (tapping the row checks immediately) and always checks the newest release on [GitHub Releases](https://github.com/kasimeka/kirizuku/releases).
