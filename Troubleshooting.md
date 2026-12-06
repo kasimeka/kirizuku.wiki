@@ -15,6 +15,14 @@ Before reporting a bug, make sure you are on the latest release from [GitHub Rel
 - Toggle **Wireless debugging** off and back on if discovery hangs.
 - Un-pair and re-pair kirizuku under **Developer options > Wireless debugging**, or tap **Revoke USB debugging authorizations** and pair again.
 
+## Loopback doesn't bring Shizuku back after Wi-Fi disconnects
+
+When Wi-Fi goes, Android stops ADB and Shizuku with it, and Loopback starts it again by connecting to ADB on the phone itself (`127.0.0.1`). With no Wi-Fi, the phone is on mobile data or no network at all, and a firewall that blocks kirizuku there blocks that connection too: the restart stalls or never finishes, even though nothing leaves the phone.
+
+- Allow kirizuku network access on **every** network type, mobile data included, in any firewall, ad-blocker or VPN app (NetGuard, ShizuWall, RethinkDNS and similar).
+- **MIUI / HyperOS (Xiaomi & POCO):** the system has its own per-app data restriction. Open kirizuku's app info (`Settings > Apps > Manage apps > kirizuku`), go to **Restrict data usage** (or the Security app's **Data usage > Network access** on older MIUI), and allow both **Wi-Fi** and **Mobile data**.
+- Keep **TCP mode** on: Loopback needs it, and turns it on by itself.
+
 ## Shizuku isn't starting on boot
 
 - Ensure **Start on boot** is enabled in Settings (try toggling it off and back on).
