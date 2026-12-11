@@ -10,7 +10,7 @@
 
 ## Hiding
 
-**Hiding** turns off Developer options, USB debugging, wireless debugging, and other configured signals right as a listed app launches (e.g. banking or payment apps).
+**Hiding** temporarily disables the actual system feature (Developer options, USB debugging, wireless debugging, accessibility services, VPN, etc.) while a listed app is active (e.g. banking or payment apps), then restores it once you leave. Because it turns off the real feature rather than spoofing a check, anything relying on that feature is inactive while the app is in the foreground.
 
 - Uses a hybrid synchronous `IActivityController` hook plus an event-driven watch service (`HidingWatchService`)—no idle polling.
 - Keeps signals hidden across overlays such as biometric prompts.
