@@ -17,6 +17,18 @@
 - Only restores settings kirizuku actually recorded turning off (`putBack`)—never re-enabling switches that were already off.
 - Supports filtering system apps and an optional **Restart on open** toggle when an app needs to re-read hidden settings cleanly.
 
+## Temporary grants (`13.6+kiri-1.1`)
+
+The permission prompt offers **Always allow**, **Allow once**, **Allow for 5m**, **Allow until…** (native time picker, up to 24 hours), and **Deny** in one dialog.
+
+- Enforced directly inside `shizuku_server` using monotonic `elapsedRealtime`, kernel `boot_id`, and a wall-clock bound—immune to clock rollback and automatically invalidated on reboot.
+- Timed grants never receive the OS `API_V23` runtime permission.
+- Zero idle timers, alarms, or polling when no timed grants are active; expiring leases proactively disable attached clients, tear down owned user services, and force-stop active processes.
+
+## Online server upgrades
+
+When you upgrade the kirizuku APK, the running `shizuku_server` detects the replacement and immediately relaunches itself from the new APK via detached `setsid libshizuku.so` (flushing `shizuku.json` first so active timed grants survive)—no ADB or manual restart needed. If live replacement ever fails, a build-time server content hash (`assets/server.sha256`) decides whether the server exits fail-closed for a `MY_PACKAGE_REPLACED` restart or stays running when only the manager UI changed.
+
 ## Live debugging switches & safety warnings
 
 The home screen's Developer options, USB debugging, and Wireless debugging switches mirror live system settings. Turning off any switch that would stop a running server or close an open ADB TCP port shows a confirmation dialog first explaining what will stop; confirming applies the change.
